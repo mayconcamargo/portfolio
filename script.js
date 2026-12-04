@@ -56,6 +56,7 @@ const PROJECTS = {
     code: "on: [push, pull_request]\njobs:\n  test: runs-on: ubuntu-latest",
   },
 };
+const HIDDEN = ["portfolio"]; // repositórios que não aparecem na lista
 const ORDER = ["gestaodecontas", "playwright-camfinx", "playwright-camora", "k6-camora", "apiJava", "playwright-actions"];
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -118,7 +119,7 @@ async function loadProjects() {
     if (!res.ok) return;
     const repos = await res.json();
     const byName = Object.fromEntries(repos.map((r) => [r.name, r]));
-    const extra = repos.filter((r) => !PROJECTS[r.name]).map((r) => r.name);
+    const extra = repos.filter((r) => !PROJECTS[r.name] && !HIDDEN.includes(r.name)).map((r) => r.name);
     const names = [...ORDER.filter((n) => byName[n] || !repos.length), ...extra];
     grid.innerHTML = names.map((n) => projectCard(n, PROJECTS[n], byName[n])).join("");
     grid.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
