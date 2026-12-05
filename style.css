@@ -122,7 +122,7 @@ svg { width: 1em; height: 1em; fill: currentColor; }
 /* ===== Hero ===== */
 .hero {
   display: grid; grid-template-columns: 1.2fr .9fr; align-items: center; gap: 3rem;
-  min-height: calc(100vh - 80px); padding: 3rem 0;
+  min-height: min(calc(100vh - 80px), 720px); padding: 4rem 0 3rem;
 }
 .kicker { font-size: 1.5rem; font-weight: 500; }
 .kicker .accent { font-weight: 700; }
